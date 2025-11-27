@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Nyxie Bites × Quickeez — Smart Snack Vending (BC)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Nyxie Bites partners with Quickeez™ 42-slot cashless vending to bring premium, portioned snacks to high-traffic locations across Greater Vancouver & the Tri-Cities." />
+  <style>
+    :root{
+      --bg:#070b14;
+      --panel:#0c1426;
+      --ink:#eaf0ff;
+      --muted:#9fb0cc;
+      --teal:#28d4c4;
+      --coral:#ff6fa8;
+      --gold:#f3c969;
+      --radius:22px;
+      --shadow:0 30px 60px rgba(0,0,0,.45);
+      --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{
+      font-family:system-ui,-apple-system,"Segoe UI",Inter,Arial,sans-serif;
+      background: radial-gradient(1200px at 20% -10%, #142241 0%, #070b14 55%) fixed;
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%;height:auto}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(140%) blur(14px);
+      background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.15));
+      border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo-wrap{
+      width:46px;height:46px;border-radius:50%;overflow:hidden;
+      border:1px solid rgba(255,255,255,.35);
+      background:radial-gradient(circle at 35% 0%, #fff 0,#18a5a3 40%,#0a1330 100%);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .logo-wrap img{width:100%;height:100%;object-fit:cover}
+    .title{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.92rem}
+    .sub{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em}
+    .btn-pill{
+      padding:9px 16px;border:none;border-radius:999px;font-weight:700;
+      background:linear-gradient(120deg,var(--teal),var(--coral));color:#091022;
+      box-shadow:0 10px 28px rgba(0,0,0,.5);font-size:.86rem;cursor:pointer;
+      display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    }
+    .btn-pill span.icon{font-size:1.05rem}
+    /* HERO */
+    .hero{padding:56px 0 34px}
+    .h-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:center}
+    .kicker{color:var(--teal);text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;margin-bottom:10px}
+    h1{margin:0 0 10px;font-size:clamp(28px,4.4vw,54px);line-height:1.05}
+    h1 .grad{background:linear-gradient(135deg,var(--teal),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);max-width:560px}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+    .pill{font-size:.82rem;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--muted);background:rgba(12,20,38,.7);backdrop-filter:blur(8px)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+    .shot{
+      position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid rgba(255,255,255,.12);
+      box-shadow:var(--shadow);background:#000
+    }
+    .shot img{width:100%;height:100%;object-fit:cover}
+    .tag{
+      position:absolute;left:14px;bottom:14px;padding:6px 10px;border-radius:999px;
+      background:rgba(7,11,20,.88);border:1px solid rgba(255,255,255,.25);
+      color:var(--teal);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem
+    }
+    /* PANELS */
+    section{padding:52px 0;border-top:1px solid rgba(255,255,255,.06)}
+    h2{font-size:clamp(22px,3vw,32px);margin:0 0 8px}
+    p.sub{color:var(--muted);max-width:660px;margin:0}
+    .panel{background:radial-gradient(900px at 0 -10%, #1a2748 0%, #0b1326 60%);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+    .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .metric{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;background:radial-gradient(800px at 0 0, rgba(40,212,196,.12), #0a1224 65%);font-size:.9rem}
+    .mlabel{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem}
+    .mvalue{font-weight:700;margin-top:4px}
+    .mutetiny{font-size:.75rem;color:var(--muted)}
+    /* GALLERY */
+    .gallery{margin-top:16px}
+    .g-item{border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+    .g-cap{padding:10px 12px;color:var(--muted);font-size:.86rem}
+    .g-cap strong{color:var(--ink)}
+    /* HOW */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .step{border:1px solid rgba(255,255,255,.1);border-radius:18px;background:radial-gradient(700px at 0 0, #15203b 0,#0a1224 70%);padding:16px}
+    .step .num{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--teal),var(--coral));color:#0a1122;font-weight:800;margin-bottom:6px}
+    /* FOOTER */
+    footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0;color:var(--muted);font-size:.84rem}
+    @media (max-width:980px){
+      .h-grid,.grid-2{grid-template-columns:1fr}
+      .steps,.grid-3{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .nav{flex-wrap:wrap;gap:8px}
+      .hero-actions{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo-wrap">
+            <!-- Replace with your real Nyxie Bites mermaid logo file -->
+            <!-- <img src="nyxie-bites-logo.png" alt="Nyxie Bites logo" /> -->
+          </div>
+          <div>
+            <div class="title">Nyxie Bites</div>
+            <div class="sub">Smart Snack Vending • BC</div>
+          </div>
+        </div>
+        <div class="hero-actions" style="margin:0">
+          <a href="#contact" class="btn-pill"><span class="icon">📞</span>Book a call</a>
+          <a href="nyxie-investor-snapshot.pdf" class="btn-pill" target="_blank" rel="noopener">
+            <span class="icon">📄</span>Investor snapshot (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap h-grid">
+      <div>
+        <div class="kicker">Made for modern spaces</div>
+        <h1>Premium snack vending, <span class="grad">powered by Quickeez™</span></h1>
+        <p class="lead">
+          Nyxie Bites partners with Quickeez 42-slot cup machines to deliver
+          compact, cashless vending in studios, gyms, clinics, auto shops and
+          offices across Greater Vancouver & the Tri-Cities.
+        </p>
+        <div class="pills">
+          <span class="pill">42-slot cup format</span>
+          <span class="pill">Tap & mobile wallets</span>
+          <span class="pill">Healthy + indulgent mix</span>
+          <span class="pill">Low effort for hosts</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-pill" href="#model"><span class="icon">✨</span>Partner & investor snapshot</a>
+          <a class="btn-pill" href="nyxie-investor-snapshot.pdf" target="_blank" rel="noopener">
+            <span class="icon">⬇️</span>Download investor PDF
+          </a>
+        </div>
+        <div class="mutetiny">
+          PDF includes example machine economics, sample route build-out, and
+          early-location roadmap.
+        </div>
+      </div>
+
+      <div class="shot" style="aspect-ratio: 4 / 3;">
+        <!-- HERO IMAGE: rename your file to match or update the src -->
+        <img src="quickeez-studio-usage.jpg" alt="Customer using Quickeez machine" />
+        <div class="tag">Real machine • Quickeez™</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / MACHINES -->
+  <section id="machines">
+    <div class="wrap grid-2">
+      <div class="panel">
+        <h2>Why locations choose Nyxie Bites</h2>
+        <p class="sub">
+          We handle everything — install, sourcing, stocking, spoilage rotation, and
+          maintenance. Hosts enjoy a tidy, branded Quickeez tower, happy customers,
+          and optional commission on every sale.
+        </p>
+        <div class="grid-3" style="margin-top:14px">
+          <div class="metric">
+            <div class="mlabel">Footprint</div>
+            <div class="mvalue">Compact 42-slot tower</div>
+            <div class="mutetiny">Fits counters & tight corners; one standard outlet.</div>
+          </div>
+          <div class="metric">
+            <div class="mlabel">Payments</div>
+            <div class="mvalue">100% cashless</div>
+            <div class="mutetiny">Tap credit/debit + mobile wallets. No coin jams.</div>
+          </div>
+          <div class="metric">
+            <div class="mlabel">Pricing</div>
+            <div class="mvalue">Single price point</div>
+            <div class="mutetiny">Simple “one price per machine” config for fast checkout.</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel shot" style="padding:0; aspect-ratio:4/3">
+        <img src="quickeez-tower-close.jpg" alt="Quickeez rotating tower detail with cup stacks" />
+        <div class="tag">Cup-style delivery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Real installs & product format</h2>
+      <p class="sub">These photos are your actual machines and cups — exactly what partners can expect on site.</p>
+      <div class="gallery grid-3">
+        <div class="g-item">
+          <img src="quickeez-tattoo-install.jpg" alt="Quickeez machine installed at a local business" />
+          <div class="g-cap"><strong>In the wild</strong><br/>Small footprint beside existing equipment; bright branding and easy access.</div>
+        </div>
+        <div class="g-item">
+          <img src="quickeez-studio-usage.jpg" alt="Customer using Quickeez machine with tap payment" />
+          <div class="g-cap"><strong>Frictionless tap</strong><br/>Spin to select, tap to pay, grab the cup — under 10 seconds.</div>
+        </div>
+        <div class="g-item">
+          <img src="quickeez-cup-lid.jpg" alt="Clear snack cup with lid on tabletop" />
+          <div class="g-cap"><strong>Portioned cup</strong><br/>Clear, tamper-evident lid — ideal for nuts, bars, treats & hydration sachets.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL -->
+  <section id="model">
+    <div class="wrap grid-2">
+      <div class="panel">
+        <h2>Partner & investor snapshot</h2>
+        <p class="sub">Straightforward, scalable economics with transparent reporting.</p>
+        <ul style="margin:14px 0 0 18px;color:var(--ink);font-size:.98rem">
+          <li>Single price point per machine (typically $3.00–$3.50 per cup)</li>
+          <li>Balanced product mix: margin (nuts & hydration) + draw (bars & chocolates)</li>
+          <li>Typical host commission: ~5–10% depending on site</li>
+          <li>Full service by Nyxie Bites: install, stock, rotate, maintain</li>
+          <li>Route expansion across gyms, studios, clinics, auto/service & offices</li>
+        </ul>
+        <p class="mutetiny" style="margin-top:10px">
+          For detailed pro formas and route projections, see the downloadable
+          <strong>Nyxie Investor Snapshot</strong> or contact us directly.
+        </p>
+      </div>
+      <div class="panel shot" style="padding:0; aspect-ratio:4/3">
+        <img src="quickeez-studio-usage.jpg" alt="Quickeez machine in use" />
+        <div class="tag">Quickeez™ Smart Vending</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div><strong>Site check</strong><br/><span class="mutetiny">You share a photo or quick video of the spot & outlet.</span></div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div><strong>Install</strong><br/><span class="mutetiny">We bring the machine, anti-slip base & labels. Set one price point.</span></div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div><strong>Stock & report</strong><br/><span class="mutetiny">We refill on schedule and share sales snapshots.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap grid-2">
+      <div class="panel">
+        <h2>Ready to place a machine?</h2>
+        <p class="sub">Tell us your location type, address, hours, and approximate daily foot traffic.</p>
+        <div style="margin-top:14px">
+          <div class="mutetiny">Email</div>
+          <div style="font-weight:700">nyxie.wolfe@gmail.com</div>
+          <div class="mutetiny" style="margin-top:10px">Phone</div>
+          <div style="font-weight:700">236-997-9653</div>
+          <div class="mutetiny" style="margin-top:10px">Region</div>
+          <div style="font-weight:700">Greater Vancouver • Tri-Cities • BC</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>What you’ll get on our call</h2>
+        <p class="sub">
+          A 10–15 minute overview, location fit check, recommended product mix,
+          and next-step timeline. We can also share a short investor deck on request.
+        </p>
+        <div class="gallery" style="margin-top:14px">
+          <div class="g-item" style="aspect-ratio:4/3">
+            <img src="quickeez-tower-close.jpg" alt="Quickeez tower with cup stacks" />
+            <div class="tag">Compact • Clean • Noticeable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div>© <span id="y"></span> Nyxie Bites. All rights reserved.</div>
+      <div>Powered by <strong>Quickeez™</strong> smart vending • Cashless • Contactless • Convenient</div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+</body>
+</html>
